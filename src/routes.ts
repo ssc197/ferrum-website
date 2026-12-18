@@ -31,99 +31,99 @@ export const ROUTES: Route[] = [
   {
     id: 'home',
     path: '',
-    title: 'Ferrum editor: the VS Code experience in Rust, with Claude Code and Codex built in',
+    title: 'Ferrum editor: VS Code experience in Rust, agents built in',
     description:
-      'Ferrum editor is a fast, lightweight code editor written in Rust: a VS Code alternative with the VS Code experience rebuilt natively, Claude Code and Codex built in, API keys the agent never sees, no Electron, no GPU needed. Windows, Linux, macOS.',
+      'Ferrum editor is a fast, native code editor in Rust with the VS Code experience, Claude Code and Codex built in, and API keys the agent never sees.',
     crumb: 'Home',
     related: []
   },
   {
     id: 'vscode',
     path: 'vscode-in-rust/',
-    title: 'The VS Code experience, rebuilt natively in Rust | Ferrum editor',
+    title: 'The VS Code experience, rebuilt in Rust | Ferrum editor',
     description:
-      'If you use VS Code, you already know Ferrum: the same layout, default keybindings, command palette, Quick Open, settings.json names and colour themes, rebuilt natively in Rust. Not a fork; no Electron.',
+      'If you use VS Code, you know Ferrum: the same layout, keybindings, command palette, settings names and themes, rebuilt natively in Rust. No Electron.',
     crumb: 'VS Code experience in Rust',
     related: ['compare', 'performance', 'download']
   },
   {
     id: 'agents',
     path: 'ai-agents/',
-    title: 'Claude Code and Codex built into a native editor (ACP) | Ferrum editor',
+    title: 'Claude Code and Codex built in (ACP) | Ferrum editor',
     description:
-      'Ferrum runs Claude Code and Codex in a chat through its own Agent Client Protocol client: permission cards, review and revert per hunk, follow the agent, queued follow-ups, history, routines and inline chat.',
+      'Ferrum runs Claude Code and Codex in a built-in chat: permission cards, review and revert per hunk, queued follow-ups, history, routines, inline chat.',
     crumb: 'AI agents',
     related: ['customization', 'handoff', 'agentMode']
   },
   {
     id: 'customization',
     path: 'agent-customization/',
-    title: 'Claude Code agent customization: MCP servers, skills, subagents, hooks | Ferrum editor',
+    title: 'MCP servers, skills, subagents and hooks | Ferrum editor',
     description:
-      'Agent Customizations in Ferrum: one view of the MCP servers, skills, plugins, commands, subagents, hooks and instruction files that Claude Code and Codex load. Add and test MCP servers, create skills and subagents.',
+      'One view of the MCP servers, skills, plugins, commands, subagents and hooks that Claude Code and Codex load. Add and test servers, create skills.',
     crumb: 'Agent customization',
     related: ['agents', 'vault', 'handoff']
   },
   {
     id: 'handoff',
     path: 'handoff/',
-    title: 'Handoff instead of compaction: a fresh Claude Code or Codex chat | Ferrum editor',
+    title: 'Handoff instead of compaction | Ferrum editor',
     description:
-      'Avoid compaction and save tokens: Ferrum’s Handoff asks the agent for short notes, adds its own record of the chat, lets you edit it and starts a new chat, with the same agent or another. Automatic at a set percentage.',
+      'Avoid compaction and save tokens: Handoff writes short notes of the chat, lets you edit them and starts a fresh chat with the same agent or another.',
     crumb: 'Handoff',
     related: ['agents', 'customization', 'agentMode']
   },
   {
     id: 'vault',
     path: 'vault/',
-    title: 'The Vault: an API key vault for AI agents that never see the key | Ferrum editor',
+    title: 'API keys AI agents never see: the Vault | Ferrum editor',
     description:
-      'Ferrum’s Vault lets Claude Code or Codex call an API by a key’s name while Ferrum adds the key: never in the chat, files, environment or output. Windows Hello lock, recovery key, daily budget per key.',
+      'Ferrum’s Vault lets Claude Code or Codex call an API by a key’s name while Ferrum adds the key. Path rules, a daily budget, Windows Hello lock.',
     crumb: 'Vault',
     related: ['agents', 'customization', 'faq']
   },
   {
     id: 'terminal',
     path: 'terminal-chat/',
-    title: 'Terminal in chat: your own shell beside the agents | Ferrum editor',
+    title: 'Terminal in chat, beside the agents | Ferrum editor',
     description:
-      'Run your own shell in Ferrum’s chat area from the agent menu. Each terminal chat is listed in History, and Review lists the files that changed while it ran. Its own feature switch.',
+      'Run your own shell in Ferrum’s chat area. Each terminal chat is listed in History, and Review lists the files that changed while it ran.',
     crumb: 'Terminal in chat',
     related: ['agents', 'agentMode', 'remote']
   },
   {
     id: 'agentMode',
     path: 'agent-mode/',
-    title: 'Agent Mode: a chat-first window, Ctrl+Alt+E from the editor | Ferrum editor',
+    title: 'Agent Mode: a chat-first window | Ferrum editor',
     description:
-      'Agent Mode turns the Ferrum window into a chat list, the chat and file-change cards with a diff, with no editor services running. Ctrl+Alt+E switches to the full editor and back, keeping the chat and a running turn.',
+      'Agent Mode turns the window into a chat with file-change cards, no editor services running. Ctrl+Alt+E switches to the full editor and back.',
     crumb: 'Agent Mode',
     related: ['agents', 'handoff', 'performance']
   },
   {
     id: 'performance',
     path: 'performance/',
-    title: 'A fast, lightweight code editor: measured start-up and memory | Ferrum editor',
+    title: 'A fast, lightweight code editor, measured | Ferrum editor',
     description:
-      'Ferrum’s first frame is on screen 21 to 26 ms after start in the editor and 17 to 21 ms in Agent Mode, at about 40 MB resident; an idle window uses no CPU and no GPU is needed. How it was measured.',
+      'Ferrum’s first frame is on screen in 21 to 26 ms at about 40 MB; an idle window uses no CPU and no GPU is needed. How it was measured.',
     crumb: 'Performance',
     related: ['compare', 'vscode', 'download']
   },
   {
     id: 'compare',
     path: 'compare/',
-    title: 'Ferrum compared with VS Code and Zed: measured start-up, memory and idle CPU | Ferrum editor',
+    title: 'Ferrum editor vs VS Code and Zed: measured speed and memory',
     description:
-      'Ferrum, Zed and VS Code measured on one Windows 11 laptop: time to a window, memory after a minute idle, idle CPU and process count, with the method, the limits of the test and what Ferrum does not have.',
+      'Ferrum, Zed and VS Code measured on Windows 11: 97 ms to a window and 79 MB for Ferrum, against 422 ms and 1,393 MB for VS Code. Method included.',
     crumb: 'Compared with VS Code and Zed',
     related: ['performance', 'vscode', 'vault']
   },
   {
     id: 'remote',
     path: 'remote-wsl/',
-    title: 'A WSL-first code editor for Windows, with SSH and containers | Ferrum editor',
+    title: 'A WSL-first editor, with SSH and containers | Ferrum editor',
     description:
-      'Ferrum runs on Windows while a small server inside your WSL distribution does the file, git, language-server and terminal work. Also SSH hosts and Docker or Podman containers. Typing never crosses the link.',
+      'Ferrum runs on Windows while a small server in your WSL distribution does the file, git and terminal work. Also SSH hosts and containers.',
     crumb: 'Remote and WSL',
     related: ['performance', 'download', 'terminal']
   },
@@ -132,7 +132,7 @@ export const ROUTES: Route[] = [
     path: 'download/',
     title: 'Download the Ferrum editor for Windows, macOS and Linux',
     description:
-      'Download Ferrum 0.1.3: an MSI or portable zip for Windows 10/11, a DMG or zip for macOS on Apple silicon, a .deb or tar.gz for Linux. Checksums, first-start notes and building from source.',
+      'Download Ferrum 0.1.3: MSI or zip for Windows, DMG or zip for macOS on Apple silicon, .deb or tar.gz for Linux. Checksums and first-start notes.',
     crumb: 'Download',
     related: ['changelog', 'faq', 'performance']
   },
@@ -140,16 +140,17 @@ export const ROUTES: Route[] = [
     id: 'changelog',
     path: 'changelog/',
     title: 'Changelog: what is new in each release of the Ferrum editor',
-    description: 'What changed in Ferrum 0.1.3, 0.1.2, 0.1.1 and 0.1.0: language servers installed on request, Vault path rules, the daily budget per key, Windows Hello unlock and more.',
+    description:
+      'What changed in each Ferrum release: language servers installed on request, Vault path rules, the daily budget per key, Windows Hello unlock.',
     crumb: 'Changelog',
     related: ['download', 'vault', 'faq']
   },
   {
     id: 'faq',
     path: 'faq/',
-    title: 'Ferrum editor FAQ: VS Code fork? Extensions? GPU? Compaction? API keys?',
+    title: 'Ferrum editor FAQ: VS Code fork? Extensions? GPU? API keys?',
     description:
-      'Answers about Ferrum: is it a VS Code fork, does it run VS Code extensions, does it need a GPU, how to avoid Claude Code compaction, how an agent uses an API key without seeing it, which agents and systems work.',
+      'Is Ferrum a VS Code fork? Does it run extensions or need a GPU? How does an agent use an API key without seeing it? Answers to common questions.',
     crumb: 'FAQ',
     related: ['vscode', 'handoff', 'vault']
   },

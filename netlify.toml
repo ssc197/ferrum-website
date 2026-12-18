@@ -22,3 +22,10 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
+
+# The address Netlify gave the project sends visitors to the site's own domain.
+[[redirects]]
+  from = "https://ferrum-editor.netlify.app/*"
+  to = "https://brainrack.dev/:splat"
+  status = 301
+  force = true
