@@ -237,8 +237,24 @@ export function VaultPage() {
           quota while you are away. The agent is never told the numbers; the key’s row shows how many calls it made in
           the last 24 hours.
         </p>
+        <p>
+          The budget and its count are kept inside the encrypted vault file. Editing or deleting the settings files next
+          to it cannot raise a budget or reset its count; lowering it there applies at once and waits for your
+          confirmation.
+        </p>
       </Section>
-      <Section title="Adding keys, and letting the agent propose one" band>
+      <Section title="Path rules per key" band>
+        <List
+          items={[
+            'A key can list paths with **allow**, **ask** or **block** (the key’s form, “Path rules”, or the command **Path Rules...**).',
+            'An agent’s read of an **allowed** path runs without a card. A **blocked** path is refused. Everything else asks, as before.',
+            'The card of a request can add the path it shows as a rule, with **Always allow this path**. Ferrum writes the rule itself; the agent cannot shape it.',
+            'Rules only narrow what runs without asking. A write still asks, a spent budget still asks, and a key without rules behaves exactly as before.',
+            'What rules do not cover: an API that picks its action from the query or the body, and records reachable under an allowed pattern. The README lists the limits.'
+          ]}
+        />
+      </Section>
+      <Section title="Adding keys, and letting the agent propose one">
         <List
           items={[
             'Add a key with a name, an address (or a pasted `curl` line) and the key.',

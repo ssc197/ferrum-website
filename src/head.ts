@@ -18,6 +18,7 @@ function jsonLd(r: Route): unknown[] {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'Ferrum',
+        alternateName: 'Ferrum editor',
         description: r.description,
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Windows, macOS, Linux',

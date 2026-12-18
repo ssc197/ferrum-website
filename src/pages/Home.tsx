@@ -43,6 +43,9 @@ export default function Home() {
             </GradientText>{' '}
             <span className="hero-sub">The VS Code experience, rebuilt natively in Rust. Agent-first.</span>
           </h1>
+          <p className="hero-vault">
+            <a href={`${BASE}vault/`}>Agents use your API keys. They never see them.</a>
+          </p>
           <p className="hero-pitch">
             A fast, lightweight code editor with Claude Code and Codex built in. API keys kept out of the agent’s
             reach. VS Code’s feel, no Electron, no GPU needed, near-zero idle CPU. Windows, Linux and macOS, with WSL

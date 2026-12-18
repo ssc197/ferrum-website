@@ -371,6 +371,17 @@ section {
   margin: 0.6rem auto 0.8rem;
   max-width: 34ch;
 }
+.hero-vault {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+}
+.hero-vault a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent, currentColor);
+  text-underline-offset: 0.25em;
+}
 .hero-pitch {
   color: var(--muted);
   font-size: 1.12rem;

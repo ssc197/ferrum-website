@@ -30,16 +30,16 @@ export const ROUTES: Route[] = [
   {
     id: 'home',
     path: '',
-    title: 'Ferrum: the agent-first code editor in Rust, with Claude Code and Codex built in',
+    title: 'Ferrum editor: the VS Code experience in Rust, with Claude Code and Codex built in',
     description:
-      'Ferrum is a fast, lightweight code editor written in Rust: the VS Code experience rebuilt natively, Claude Code and Codex built in, API keys the agent never sees, no Electron, no GPU needed. Windows, Linux, macOS.',
+      'Ferrum editor is a fast, lightweight code editor written in Rust: a VS Code alternative with the VS Code experience rebuilt natively, Claude Code and Codex built in, API keys the agent never sees, no Electron, no GPU needed. Windows, Linux, macOS.',
     crumb: 'Home',
     related: []
   },
   {
     id: 'vscode',
     path: 'vscode-in-rust/',
-    title: 'The VS Code experience, rebuilt natively in Rust | Ferrum',
+    title: 'The VS Code experience, rebuilt natively in Rust | Ferrum editor',
     description:
       'If you use VS Code, you already know Ferrum: the same layout, default keybindings, command palette, Quick Open, settings.json names and colour themes, rebuilt natively in Rust. Not a fork; no Electron.',
     crumb: 'VS Code experience in Rust',
@@ -48,7 +48,7 @@ export const ROUTES: Route[] = [
   {
     id: 'agents',
     path: 'ai-agents/',
-    title: 'Claude Code and Codex built into a native editor (ACP) | Ferrum',
+    title: 'Claude Code and Codex built into a native editor (ACP) | Ferrum editor',
     description:
       'Ferrum runs Claude Code and Codex in a chat through its own Agent Client Protocol client: permission cards, review and revert per hunk, follow the agent, queued follow-ups, history, routines and inline chat.',
     crumb: 'AI agents',
@@ -57,7 +57,7 @@ export const ROUTES: Route[] = [
   {
     id: 'customization',
     path: 'agent-customization/',
-    title: 'Claude Code agent customization: MCP servers, skills, subagents, hooks | Ferrum',
+    title: 'Claude Code agent customization: MCP servers, skills, subagents, hooks | Ferrum editor',
     description:
       'Agent Customizations in Ferrum: one view of the MCP servers, skills, plugins, commands, subagents, hooks and instruction files that Claude Code and Codex load. Add and test MCP servers, create skills and subagents.',
     crumb: 'Agent customization',
@@ -66,7 +66,7 @@ export const ROUTES: Route[] = [
   {
     id: 'handoff',
     path: 'handoff/',
-    title: 'Handoff instead of compaction: a fresh Claude Code or Codex chat | Ferrum',
+    title: 'Handoff instead of compaction: a fresh Claude Code or Codex chat | Ferrum editor',
     description:
       'Avoid compaction and save tokens: Ferrum’s Handoff asks the agent for short notes, adds its own record of the chat, lets you edit it and starts a new chat, with the same agent or another. Automatic at a set percentage.',
     crumb: 'Handoff',
@@ -75,7 +75,7 @@ export const ROUTES: Route[] = [
   {
     id: 'vault',
     path: 'vault/',
-    title: 'The Vault: an API key vault for AI agents that never see the key | Ferrum',
+    title: 'The Vault: an API key vault for AI agents that never see the key | Ferrum editor',
     description:
       'Ferrum’s Vault lets Claude Code or Codex call an API by a key’s name while Ferrum adds the key: never in the chat, files, environment or output. Windows Hello lock, recovery key, daily budget per key.',
     crumb: 'Vault',
@@ -84,7 +84,7 @@ export const ROUTES: Route[] = [
   {
     id: 'terminal',
     path: 'terminal-chat/',
-    title: 'Terminal in chat: your own shell beside the agents | Ferrum',
+    title: 'Terminal in chat: your own shell beside the agents | Ferrum editor',
     description:
       'Run your own shell in Ferrum’s chat area from the agent menu. Each terminal chat is listed in History, and Review lists the files that changed while it ran. Its own feature switch.',
     crumb: 'Terminal in chat',
@@ -93,7 +93,7 @@ export const ROUTES: Route[] = [
   {
     id: 'agentMode',
     path: 'agent-mode/',
-    title: 'Agent Mode: a chat-first window, Ctrl+Alt+E from the editor | Ferrum',
+    title: 'Agent Mode: a chat-first window, Ctrl+Alt+E from the editor | Ferrum editor',
     description:
       'Agent Mode turns the Ferrum window into a chat list, the chat and file-change cards with a diff, with no editor services running. Ctrl+Alt+E switches to the full editor and back, keeping the chat and a running turn.',
     crumb: 'Agent Mode',
@@ -102,7 +102,7 @@ export const ROUTES: Route[] = [
   {
     id: 'performance',
     path: 'performance/',
-    title: 'A fast, lightweight code editor: measured start-up and memory | Ferrum',
+    title: 'A fast, lightweight code editor: measured start-up and memory | Ferrum editor',
     description:
       'Ferrum’s first frame is on screen 21 to 26 ms after start in the editor and 17 to 21 ms in Agent Mode, at about 40 MB resident; an idle window uses no CPU and no GPU is needed. How it was measured.',
     crumb: 'Performance',
@@ -111,7 +111,7 @@ export const ROUTES: Route[] = [
   {
     id: 'remote',
     path: 'remote-wsl/',
-    title: 'A WSL-first code editor for Windows, with SSH and containers | Ferrum',
+    title: 'A WSL-first code editor for Windows, with SSH and containers | Ferrum editor',
     description:
       'Ferrum runs on Windows while a small server inside your WSL distribution does the file, git, language-server and terminal work. Also SSH hosts and Docker or Podman containers. Typing never crosses the link.',
     crumb: 'Remote and WSL',
@@ -120,7 +120,7 @@ export const ROUTES: Route[] = [
   {
     id: 'download',
     path: 'download/',
-    title: 'Download Ferrum for Windows, macOS and Linux',
+    title: 'Download the Ferrum editor for Windows, macOS and Linux',
     description:
       'Download Ferrum 0.1.3: an MSI or portable zip for Windows 10/11, a DMG or zip for macOS on Apple silicon, a .deb or tar.gz for Linux. Checksums, first-start notes and building from source.',
     crumb: 'Download',
@@ -129,7 +129,7 @@ export const ROUTES: Route[] = [
   {
     id: 'changelog',
     path: 'changelog/',
-    title: 'Changelog: what is new in each Ferrum release',
+    title: 'Changelog: what is new in each release of the Ferrum editor',
     description: 'What changed in Ferrum 0.1.3, 0.1.2, 0.1.1 and 0.1.0: language servers installed on request, Vault path rules, the daily budget per key, Windows Hello unlock and more.',
     crumb: 'Changelog',
     related: ['download', 'vault', 'faq']
@@ -137,7 +137,7 @@ export const ROUTES: Route[] = [
   {
     id: 'faq',
     path: 'faq/',
-    title: 'Ferrum FAQ: VS Code fork? Extensions? GPU? Compaction? API keys?',
+    title: 'Ferrum editor FAQ: VS Code fork? Extensions? GPU? Compaction? API keys?',
     description:
       'Answers about Ferrum: is it a VS Code fork, does it run VS Code extensions, does it need a GPU, how to avoid Claude Code compaction, how an agent uses an API key without seeing it, which agents and systems work.',
     crumb: 'FAQ',
@@ -146,7 +146,7 @@ export const ROUTES: Route[] = [
   {
     id: 'notFound',
     path: '404.html',
-    title: 'Page not found | Ferrum',
+    title: 'Page not found | Ferrum editor',
     description: 'This page does not exist. Ferrum is an agent-first code editor written in Rust.',
     crumb: 'Not found',
     related: ['vscode', 'agents', 'download']
