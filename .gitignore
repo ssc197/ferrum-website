@@ -4,4 +4,3 @@ dist-ssr/
 *.log
 tsconfig.tsbuildinfo
 !*.png
-.netlify/

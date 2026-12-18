@@ -23,11 +23,10 @@ To add a page: an entry in `src/routes.ts`, a component in `src/pages/`, and a l
 
 ## Where it is served
 
-On Netlify, at the root of the site's address (`netlify.toml`): every push to `main` is built and published.
-`site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment. The Netlify
-build sets `SITE_ORIGIN` to the site's main address and `SITE_BASE` to `/`. Without them the defaults are
-`https://brainrack.dev` and `/`. For a local build of the site as it is served:
-`SITE_ORIGIN=https://example.org SITE_BASE=/ bun run build`.
+On Cloudflare Pages, at https://brainrack.dev/: every push to `main` is built (`bun install --frozen-lockfile &&
+bun run build`, output `dist`) and published. `public/_headers` sets the response headers.
+`site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment, with
+`https://brainrack.dev` and `/` as the defaults.
 Canonical links, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` follow these values.
 
 ## After a release of Ferrum
