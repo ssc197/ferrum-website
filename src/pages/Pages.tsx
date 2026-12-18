@@ -3,7 +3,7 @@ import { PageHead } from '../Layout';
 import { rich } from '../rich';
 import { href } from '../routes';
 import { CHANGELOG, FAQ, FEATURES, LINKS, NOT_YET, VERSION, VSCODE } from '../content';
-import { List, MemoryTable, ReadMore, Section, Shot, StartupStats } from './shared';
+import { CompareBars, List, MemoryTable, ReadMore, Section, Shot, StartupStats } from './shared';
 
 const group = (id: string) => FEATURES.find(g => g.id === id)!.items;
 
@@ -343,6 +343,14 @@ export function PerformancePage() {
       >
         A fast, lightweight editor: measured start-up and memory
       </PageHead>
+      <Section title="Next to Zed and VS Code" band>
+        <p>
+          On Windows 11, with the same empty folder and a fresh profile, the median of five runs. Ferrum runs as one
+          process, where Zed runs 2 and VS Code 11.
+        </p>
+        <CompareBars />
+        <ReadMore id="compare">The full comparison and how it was measured</ReadMore>
+      </Section>
       <Section title="Start-up">
         <StartupStats />
         <p>
