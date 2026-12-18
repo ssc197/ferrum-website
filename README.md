@@ -23,10 +23,10 @@ To add a page: an entry in `src/routes.ts`, a component in `src/pages/`, and a l
 
 ## Where it is served
 
-On Cloudflare Pages, at https://brainrack.dev/: every push to `main` is built (`bun install --frozen-lockfile &&
+On Cloudflare Pages, at https://ferrum.brainrack.dev/: every push to `main` is built (`bun install --frozen-lockfile &&
 bun run build`, output `dist`) and published. `public/_headers` sets the response headers.
 `site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment, with
-`https://brainrack.dev` and `/` as the defaults.
+`https://ferrum.brainrack.dev` and `/` as the defaults.
 Canonical links, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` follow these values.
 
 ## After a release of Ferrum
