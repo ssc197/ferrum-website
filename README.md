@@ -42,7 +42,7 @@ All copy is in `src/content.ts`, `src/routes.ts` (titles and descriptions) and `
 
 ## Images
 
-`npm run images` (`scripts/optimise-images.sh`) copies the screenshots and brand files from the Ferrum
+`bun run images` (`scripts/optimise-images.sh`) copies the screenshots and brand files from the Ferrum
 repository (`SRC`, default `~/ferrum-export/pub/assets`) and writes AVIF and WebP at 800 and 1600 px wide,
 keeping the PNG as a fallback. It needs `cwebp`, `avifenc` and Python with Pillow.
 
