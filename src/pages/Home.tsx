@@ -6,7 +6,7 @@ import { DownloadButtons } from '../Download';
 import { rich } from '../rich';
 import { BASE, byId, href, type RouteId } from '../routes';
 import { AUDIENCE, CHANGELOG, FEATURES, GALLERY, HERO_SHOT, LINKS, NOT_YET, VERSION, VSCODE, WHY, WHY_LINKS } from '../content';
-import { ReadMore, StartupStats } from './shared';
+import { CompareBars, ReadMore, StartupStats } from './shared';
 
 const RUST = ['#B7410E', '#F08A4B', '#F4C29A', '#F08A4B'];
 
@@ -133,6 +133,13 @@ export default function Home() {
       <section id="numbers" className="band" aria-labelledby="numbers-title">
         <div className="wrap">
           <h2 id="numbers-title">Fast and lightweight, measured</h2>
+          <p className="bars-lead">
+            Next to Zed and VS Code on Windows 11: the same empty folder, a fresh profile, the median of five runs. One
+            process, where Zed runs 2 and VS Code 11.
+          </p>
+          <CompareBars />
+          <ReadMore id="compare">The full comparison and how it was measured</ReadMore>
+          <h3 className="stats-title">Ferrum alone, on Linux</h3>
           <StartupStats />
           <ReadMore id="performance">How start-up and memory were measured</ReadMore>
         </div>

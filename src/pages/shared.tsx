@@ -48,6 +48,60 @@ export function Section({ title, id, band, children }: { title: string; id?: str
   );
 }
 
+// Ferrum next to Zed and VS Code: the figures of the comparison page, as bars.
+const COMPARE_BARS: { title: string; unit: string; rows: [string, number, string][] }[] = [
+  {
+    title: 'Memory in use',
+    unit: 'after a minute idle',
+    rows: [
+      ['Ferrum', 79, '79 MB'],
+      ['Zed', 689, '689 MB'],
+      ['VS Code', 1393, '1,393 MB']
+    ]
+  },
+  {
+    title: 'Window on screen',
+    unit: 'after starting the program',
+    rows: [
+      ['Ferrum', 97, '97 ms'],
+      ['Zed', 324, '324 ms'],
+      ['VS Code', 422, '422 ms']
+    ]
+  }
+];
+
+export function CompareBars() {
+  return (
+    <div className="bars">
+      {COMPARE_BARS.map(g => {
+        const max = Math.max(...g.rows.map(r => r[1]));
+        return (
+          <div className="bar-group" key={g.title}>
+            <h3 className="bar-title">
+              {g.title} <span className="bar-unit">{g.unit}</span>
+            </h3>
+            <dl className="bar-rows">
+              {g.rows.map(([name, value, label]) => (
+                <div className={name === 'Ferrum' ? 'bar-row bar-own' : 'bar-row'} key={name}>
+                  <dt>{name}</dt>
+                  <dd>
+                    <span
+                      className="bar-fill"
+                      aria-hidden="true"
+                      style={{ width: `${Math.max(1.5, (100 * value) / max).toFixed(1)}%` }}
+                    />
+                    <span className="bar-value">{label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function StartupStats() {
   return (
     <div className="stats">
