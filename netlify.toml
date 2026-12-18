@@ -1,0 +1,23 @@
+# Netlify: build the static site and serve it at the root of the site's address.
+# URL is the site's main address, set by Netlify (the custom domain when there is one): canonical
+# links, the sitemap and the social card follow it, so a change of domain needs no change here.
+
+[build]
+  command = "SITE_ORIGIN=\"$URL\" SITE_BASE=/ npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Files with a content hash in their name never change.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

@@ -8,7 +8,7 @@ A static single page: Vite, React and TypeScript. No analytics, no cookies, no e
 ```sh
 npm install
 npm run build      # → dist/
-npm run preview    # http://127.0.0.1:4173/ferrum/
+npm run preview    # http://127.0.0.1:4173/ferrum/ (or / with SITE_BASE=/)
 ```
 
 `npm run build` runs three steps: the client build (`vite build`), a server build of `src/entry-server.tsx`
@@ -23,18 +23,22 @@ To add a page: an entry in `src/routes.ts`, a component in `src/pages/`, and a l
 
 ## Where it is served
 
-`site.config.ts` holds the address: `SITE_ORIGIN` (default `https://ssc197.github.io`) and `SITE_BASE`
-(default `/ferrum/`, a GitHub Pages project site). Both can also be set as environment variables.
-For a custom domain: `SITE_ORIGIN=https://example.org SITE_BASE=/ npm run build`.
+On Netlify, at the root of the site's address (`netlify.toml`): every push to `main` is built and published.
+`site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment. The Netlify
+build sets `SITE_ORIGIN` to the site's main address and `SITE_BASE` to `/`. Without them the defaults are
+`https://ssc197.github.io` and `/ferrum/`. For a local build of the site as it is served:
+`SITE_ORIGIN=https://example.org SITE_BASE=/ npm run build`.
 Canonical links, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` follow these values.
-Search engines read `robots.txt` only at a domain's root, so on a project site submit `sitemap.xml` in the
-search engines' webmaster tools; on a custom domain served at `/` the `robots.txt` here is used as is.
+
+## After a release of Ferrum
+
+`src/content.ts` holds the version (`VERSION`) and the changelog; `src/routes.ts` names the version in two
+descriptions. Update them when a release is published: the download buttons link to that version's files.
 
 ## Content
 
-All copy is in `src/content.ts`, `src/routes.ts` (titles and descriptions) and `src/pages/`. Source of truth: Ferrum's README, the user guides in
-`packaging/guides/`, and the release notes. `review/feature-coverage.md` maps every README feature line to
-where it appears on the site.
+All copy is in `src/content.ts`, `src/routes.ts` (titles and descriptions) and `src/pages/`. Source of truth: the README of [Ferrum](https://github.com/ssc197/ferrum), its user guides in
+`packaging/guides/` and its release notes.
 
 ## Images
 
