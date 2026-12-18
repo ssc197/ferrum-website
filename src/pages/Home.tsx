@@ -65,6 +65,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="compare" className="band" aria-labelledby="compare-title">
+        <div className="wrap">
+          <h2 id="compare-title">Fast and lightweight, measured</h2>
+          <p className="bars-lead">
+            Next to Zed and VS Code on Windows 11: the same empty folder, a fresh profile, the median of five runs. One
+            process, where Zed runs 2 and VS Code 11.
+          </p>
+          <CompareBars />
+          <ReadMore id="compare">The full comparison and how it was measured</ReadMore>
+        </div>
+      </section>
+
       <section id="why" aria-labelledby="why-title">
         <div className="wrap">
           <h2 id="why-title">Why Ferrum</h2>
@@ -132,14 +144,7 @@ export default function Home() {
 
       <section id="numbers" className="band" aria-labelledby="numbers-title">
         <div className="wrap">
-          <h2 id="numbers-title">Fast and lightweight, measured</h2>
-          <p className="bars-lead">
-            Next to Zed and VS Code on Windows 11: the same empty folder, a fresh profile, the median of five runs. One
-            process, where Zed runs 2 and VS Code 11.
-          </p>
-          <CompareBars />
-          <ReadMore id="compare">The full comparison and how it was measured</ReadMore>
-          <h3 className="stats-title">Ferrum alone, on Linux</h3>
+          <h2 id="numbers-title">Start-up and memory on Linux</h2>
           <StartupStats />
           <ReadMore id="performance">How start-up and memory were measured</ReadMore>
         </div>
