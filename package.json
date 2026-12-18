@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview --port 4173 --host 127.0.0.1",
+    "dev": "bun --bun vite",
+    "build": "tsc -b && bun --bun vite build && bun --bun vite build --ssr src/entry-server.tsx --outDir dist-ssr && bun scripts/prerender.mjs",
+    "preview": "bun --bun vite preview --port 4173 --host 127.0.0.1",
     "images": "sh scripts/optimise-images.sh"
   },
   "dependencies": {

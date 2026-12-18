@@ -1,17 +1,17 @@
 # Ferrum website
 
 The website of [Ferrum](https://github.com/ssc197/ferrum), an agent-first code editor written in Rust.
-A static single page: Vite, React and TypeScript. No analytics, no cookies, no external fonts or CDNs.
+A static site: Vite, React and TypeScript, built with [Bun](https://bun.sh). No analytics, no cookies, no external fonts or CDNs.
 
 ## Build
 
 ```sh
-npm install
-npm run build      # → dist/
-npm run preview    # http://127.0.0.1:4173/ferrum/ (or / with SITE_BASE=/)
+bun install
+bun run build      # → dist/
+bun run preview    # http://127.0.0.1:4173/ferrum/ (or / with SITE_BASE=/)
 ```
 
-`npm run build` runs three steps: the client build (`vite build`), a server build of `src/entry-server.tsx`
+`bun run build` runs three steps: the client build (`vite build`), a server build of `src/entry-server.tsx`
 (`vite build --ssr`, into `dist-ssr/`, removed afterwards), and `scripts/prerender.mjs`. The prerender script
 renders every page in `src/routes.ts` with `react-dom/server` and writes `dist/<page>/index.html` (and
 `dist/404.html`) with the page text, its own `<title>`, description, canonical URL, Open Graph/Twitter tags and
@@ -27,7 +27,7 @@ On Netlify, at the root of the site's address (`netlify.toml`): every push to `m
 `site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment. The Netlify
 build sets `SITE_ORIGIN` to the site's main address and `SITE_BASE` to `/`. Without them the defaults are
 `https://ssc197.github.io` and `/ferrum/`. For a local build of the site as it is served:
-`SITE_ORIGIN=https://example.org SITE_BASE=/ npm run build`.
+`SITE_ORIGIN=https://example.org SITE_BASE=/ bun run build`.
 Canonical links, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` follow these values.
 
 ## After a release of Ferrum

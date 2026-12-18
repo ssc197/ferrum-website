@@ -3,11 +3,12 @@
 # links, the sitemap and the social card follow it, so a change of domain needs no change here.
 
 [build]
-  command = "SITE_ORIGIN=\"$URL\" SITE_BASE=/ npm run build"
+  command = "bun install --frozen-lockfile && SITE_ORIGIN=\"$URL\" SITE_BASE=/ bun run build"
   publish = "dist"
 
+# Bun installs the packages (bun.lock) and runs the build.
 [build.environment]
-  NODE_VERSION = "22"
+  BUN_VERSION = "1.4.2"
 
 # Files with a content hash in their name never change.
 [[headers]]
