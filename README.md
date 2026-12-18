@@ -8,7 +8,7 @@ A static site: Vite, React and TypeScript, built with [Bun](https://bun.sh). No 
 ```sh
 bun install
 bun run build      # → dist/
-bun run preview    # http://127.0.0.1:4173/ferrum/ (or / with SITE_BASE=/)
+bun run preview    # http://127.0.0.1:4173/
 ```
 
 `bun run build` runs three steps: the client build (`vite build`), a server build of `src/entry-server.tsx`
@@ -26,7 +26,7 @@ To add a page: an entry in `src/routes.ts`, a component in `src/pages/`, and a l
 On Netlify, at the root of the site's address (`netlify.toml`): every push to `main` is built and published.
 `site.config.ts` holds the address: `SITE_ORIGIN` and `SITE_BASE`, both read from the environment. The Netlify
 build sets `SITE_ORIGIN` to the site's main address and `SITE_BASE` to `/`. Without them the defaults are
-`https://ssc197.github.io` and `/ferrum/`. For a local build of the site as it is served:
+`https://brainrack.dev` and `/`. For a local build of the site as it is served:
 `SITE_ORIGIN=https://example.org SITE_BASE=/ bun run build`.
 Canonical links, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` follow these values.
 
