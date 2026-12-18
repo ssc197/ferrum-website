@@ -134,9 +134,6 @@ export default function Home() {
         <div className="wrap">
           <h2 id="numbers-title">Fast and lightweight, measured</h2>
           <StartupStats />
-          <p className="note">
-            Release build on Ubuntu 24.04 under WSL2, CPU renderer. Not measured on Windows or macOS.
-          </p>
           <ReadMore id="performance">How start-up and memory were measured</ReadMore>
         </div>
       </section>
