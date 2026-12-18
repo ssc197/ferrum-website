@@ -11,6 +11,7 @@ export type RouteId =
   | 'terminal'
   | 'agentMode'
   | 'performance'
+  | 'compare'
   | 'remote'
   | 'download'
   | 'changelog'
@@ -43,7 +44,7 @@ export const ROUTES: Route[] = [
     description:
       'If you use VS Code, you already know Ferrum: the same layout, default keybindings, command palette, Quick Open, settings.json names and colour themes, rebuilt natively in Rust. Not a fork; no Electron.',
     crumb: 'VS Code experience in Rust',
-    related: ['performance', 'faq', 'download']
+    related: ['compare', 'performance', 'download']
   },
   {
     id: 'agents',
@@ -106,7 +107,16 @@ export const ROUTES: Route[] = [
     description:
       'Ferrum’s first frame is on screen 21 to 26 ms after start in the editor and 17 to 21 ms in Agent Mode, at about 40 MB resident; an idle window uses no CPU and no GPU is needed. How it was measured.',
     crumb: 'Performance',
-    related: ['vscode', 'remote', 'download']
+    related: ['compare', 'vscode', 'download']
+  },
+  {
+    id: 'compare',
+    path: 'compare/',
+    title: 'Ferrum compared with VS Code and Zed: measured start-up, memory and idle CPU | Ferrum editor',
+    description:
+      'Ferrum, Zed and VS Code measured on one Windows 11 laptop: time to a window, memory after a minute idle, idle CPU and process count, with the method, the limits of the test and what Ferrum does not have.',
+    crumb: 'Compared with VS Code and Zed',
+    related: ['performance', 'vscode', 'vault']
   },
   {
     id: 'remote',

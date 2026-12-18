@@ -21,6 +21,7 @@ const SITEMAP: [RouteId, string][] = [
   ['terminal', 'Terminal in chat'],
   ['agentMode', 'Agent Mode'],
   ['performance', 'Performance: start-up and memory'],
+  ['compare', 'Compared with VS Code and Zed'],
   ['remote', 'WSL, SSH and containers'],
   ['download', 'Download'],
   ['changelog', 'Changelog'],

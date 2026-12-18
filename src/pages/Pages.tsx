@@ -349,7 +349,8 @@ export function PerformancePage() {
           Start-up, measured on 2026-12-14: release build, Ubuntu 24.04 under WSL2, CPU renderer, a fresh profile, five
           runs each, from process start to the first painted frame. 21 to 26 ms with the Ferrum repository open in the
           editor, 17 to 21 ms in Agent Mode. A full redraw of the window takes about 4 ms on the CPU; typing redraws only
-          the parts of the window that changed. Not measured on Windows or macOS.
+          the parts of the window that changed. Windows figures, next to VS Code and Zed, are on the{' '}
+          <a href={href('compare')}>comparison page</a>. Not measured on macOS.
         </p>
       </Section>
       <Section title="Memory" band>
@@ -358,7 +359,7 @@ export function PerformancePage() {
           Measured on 2026-12-09: a release build from source on Ubuntu 24.04 under WSL2, a real window drawn by the CPU
           renderer, idle for 20 seconds, the folder not trusted (so no language server and no agent ran). About 24 to 29
           MB of each resident figure is file-backed pages, mostly the program file itself, and about 9 MB is the
-          window’s shared buffers. Memory was not measured on Windows.
+          window’s shared buffers. Memory on Windows is on the <a href={href('compare')}>comparison page</a>.
         </p>
       </Section>
       <Section title="Idle means idle">
@@ -382,6 +383,117 @@ export function PerformancePage() {
         <p>
           One program: no Node, no browser engine, no Electron. The Linux release binary is 39.3 MB without its optional
           components.
+        </p>
+      </Section>
+    </>
+  );
+}
+
+const COMPARE_ROWS: [string, string, string, string][] = [
+  ['Window on screen after start', '97 ms (95–123)', '324 ms (302–329)', '422 ms (403–435)'],
+  ['Start-up work finished', '1.3 s', '5.3 s', '8.4 s'],
+  ['Memory in use (working set)', '79 MB', '689 MB', '1,393 MB'],
+  ['Memory private to the editor', '16 MB', '108 MB', '1,073 MB'],
+  ['Idle CPU, share of one core', '0.05%', '1.5%', '0.47%'],
+  ['Processes', '1', '2', '11']
+];
+
+const COMPARE_FEATURES: [string, string, string, string][] = [
+  ['Built with', 'Rust, its own GUI and CPU renderer', 'Rust, its own GPU-rendered GUI', 'Electron (Chromium and Node)'],
+  ['Extensions', 'None: no extension system', 'Yes', 'Yes, the largest marketplace'],
+  ['Syntax colours', '15 languages', 'Many, more through extensions', 'Many, more through extensions'],
+  ['Debugger', 'No', 'Yes', 'Yes'],
+  ['Coding agents', 'Claude Code and Codex built in', 'Its own agent, and outside agents', 'GitHub Copilot built in, more through extensions'],
+  ['API keys kept from the agent', 'Yes, the Vault', 'No built-in equivalent that we know of', 'No built-in equivalent that we know of'],
+  ['Auto-update', 'No', 'Yes', 'Yes'],
+  ['Signed builds', 'No', 'Yes', 'Yes']
+];
+
+function CompareTable({ id, caption, rows }: { id: string; caption: string; rows: [string, string, string, string][] }) {
+  return (
+    <div className="table-scroll" role="region" aria-labelledby={id} tabIndex={0}>
+      <table>
+        <caption id={id}>{caption}</caption>
+        <thead>
+          <tr>
+            <td />
+            <th scope="col">Ferrum 0.1.3</th>
+            <th scope="col">Zed 1.32.0</th>
+            <th scope="col">VS Code 1.147.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(r => (
+            <tr key={r[0]}>
+              <th scope="row">{r[0]}</th>
+              <td>{r[1]}</td>
+              <td>{r[2]}</td>
+              <td>{r[3]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function ComparePage() {
+  return (
+    <>
+      <PageHead
+        id="compare"
+        lead="Three editors, one laptop, the same empty folder. These are measured numbers with the method beside them, followed by what Ferrum does not have."
+      >
+        Ferrum compared with VS Code and Zed
+      </PageHead>
+      <Section title="Measured on Windows">
+        <CompareTable
+          id="compare-caption"
+          caption="Median of five runs each; in brackets, the range without the outlier runs named below"
+          rows={COMPARE_ROWS}
+        />
+        <p className="note">
+          Each editor opened the same empty folder with a fresh profile and no extensions; one warm-up run was
+          discarded, then five runs were kept.
+        </p>
+      </Section>
+      <Section title="How it was measured" band>
+        <List
+          items={[
+            '**Window on screen:** from starting the program to the moment one of its processes owns a visible window. An editor may still be loading its interface at that point, which is why the next row exists.',
+            '**Start-up work finished:** the first moment after which the editor’s processes together used under 2% of one core for a whole second.',
+            '**Memory:** read after 60 seconds idle and summed over every process the editor started. Working set is what Windows holds in memory for those processes, shared pages included; private is what belongs to them alone. Both are shown because they differ a lot.',
+            '**Idle CPU:** processor time used over the following 30 seconds, as a share of one core.',
+            '**Versions:** Ferrum 0.1.3 from its release zip, Zed 1.32.0 and VS Code 1.147.0 as installed.'
+          ]}
+        />
+      </Section>
+      <Section title="Read these numbers with care">
+        <List
+          kind="dashes"
+          items={[
+            'An empty folder with no extensions is the lightest case for every editor. A real project with language servers raises all three.',
+            'VS Code was opened with no Welcome tab (`workbench.startupEditor` set to `none`), so that all three show an empty window. With the Welcome tab open it kept using about 20% of a core while idle; that is the tab, not the editor. Its built-in AI features were left on, as it ships; with them off it measured about 1.0 GB.',
+            'One run of Ferrum (1,339 ms) and one of Zed (2,014 ms) took far longer than the other four to show a window. The medians are not affected; the brackets leave those two runs out.',
+            'In two of Ferrum’s five runs Windows had trimmed its working set to 38 MB. The table shows the higher figure.',
+            'Zed’s working set is much larger than its private memory. We do not know what the shared part is.'
+          ]}
+        />
+      </Section>
+      <Section title="What each one has" band>
+        <CompareTable id="compare-features-caption" caption="Features, as of the versions above" rows={COMPARE_FEATURES} />
+        <p>
+          VS Code and Zed do more. They have extensions, debuggers, more languages, signed builds and automatic
+          updates, and years of use behind them. Choose Ferrum for what it is built around: coding agents in a small
+          native program, and the <a href={href('vault')}>Vault</a>, which lets an agent use an API key without ever
+          reading it.
+        </p>
+      </Section>
+      <Section title="A note on names">
+        <p>
+          “Visual Studio Code” and “VS Code” are trademarks of Microsoft; “Zed” is a trademark of Zed Industries. They
+          appear here only to name what was measured. Ferrum is an independent project, not affiliated with, endorsed
+          by or sponsored by either.
         </p>
       </Section>
     </>
