@@ -37,7 +37,12 @@ function jsonLd(r: Route): unknown[] {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Ferrum', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: r.crumb, item: pageUrl(r) }
+        ...(r.id.startsWith('doc:')
+          ? [
+              { '@type': 'ListItem', position: 2, name: 'Docs', item: SITE_URL + 'docs/' },
+              { '@type': 'ListItem', position: 3, name: r.crumb, item: pageUrl(r) }
+            ]
+          : [{ '@type': 'ListItem', position: 2, name: r.crumb, item: pageUrl(r) }])
       ]
     }
   ];

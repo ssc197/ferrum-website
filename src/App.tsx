@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import Layout from './Layout';
-import type { RouteId } from './routes';
+import { DOCS } from './docs';
+import type { PageId, RouteId } from './routes';
+import { DocPage, DocsHome } from './pages/Docs';
 import Home from './pages/Home';
 import {
   AgentModePage,
@@ -19,8 +21,9 @@ import {
   VsCodePage
 } from './pages/Pages';
 
-const PAGES: Record<RouteId, ComponentType> = {
+const PAGES: Record<PageId, ComponentType> = {
   home: Home,
+  docs: DocsHome,
   vscode: VsCodePage,
   agents: AgentsPage,
   customization: CustomizationPage,
@@ -38,7 +41,15 @@ const PAGES: Record<RouteId, ComponentType> = {
 };
 
 export default function App({ route }: { route: RouteId }) {
-  const Page = PAGES[route] ?? NotFoundPage;
+  const doc = route.startsWith('doc:') ? DOCS.find(d => `doc:${d.slug}` === route) : undefined;
+  if (doc) {
+    return (
+      <Layout id={route}>
+        <DocPage doc={doc} />
+      </Layout>
+    );
+  }
+  const Page = PAGES[route as PageId] ?? NotFoundPage;
   return (
     <Layout id={route}>
       <Page />

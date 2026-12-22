@@ -1,8 +1,11 @@
 // Every page of the site: its path (relative to the base), <title>, meta description, breadcrumb name and
 // the pages it links to as "related". The prerender script writes one HTML file per entry.
 
-export type RouteId =
+import { DOCS } from './docs';
+
+export type PageId =
   | 'home'
+  | 'docs'
   | 'vscode'
   | 'agents'
   | 'customization'
@@ -18,6 +21,9 @@ export type RouteId =
   | 'faq'
   | 'notFound';
 
+/** A page of the site, or a guide of the docs (`doc:<slug>`). */
+export type RouteId = PageId | `doc:${string}`;
+
 export type Route = {
   id: RouteId;
   path: string; // '' for home, 'vault/' etc.; notFound is written to 404.html
@@ -28,6 +34,18 @@ export type Route = {
 };
 
 export const ROUTES: Route[] = [
+  {
+    id: 'docs',
+    path: 'docs/',
+    title: 'Docs: how to use the Ferrum editor, step by step',
+    description:
+      'Step-by-step guides for every feature of the Ferrum editor, in plain words: colour themes, files, git, AI agents, the Vault for API keys and more.',
+    crumb: 'Docs',
+    related: []
+  },
+  ...DOCS.map(
+    (d): Route => ({ id: `doc:${d.slug}`, path: `docs/${d.slug}/`, title: d.title, description: d.description, crumb: d.name, related: [] })
+  ),
   {
     id: 'home',
     path: '',

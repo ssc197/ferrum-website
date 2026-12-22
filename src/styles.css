@@ -941,3 +941,240 @@ details li::marker {
   color: var(--muted);
   font-weight: 600;
 }
+
+/* Docs */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 3rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+.doc-side {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+.doc-groups,
+.doc-groups ul,
+.doc-toc ul,
+.doc-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.doc-group-name {
+  display: block;
+  margin: 1.1rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.doc-groups > li:first-child .doc-group-name {
+  margin-top: 0;
+}
+.doc-groups a {
+  display: block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+.doc-groups a:hover,
+.doc-groups a[aria-current] {
+  background: var(--surface-2);
+}
+.doc-groups a[aria-current] {
+  color: var(--accent);
+}
+.doc-all {
+  display: none;
+}
+.doc-body {
+  max-width: 74ch;
+}
+.doc-body h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.doc-body section,
+.doc-index section {
+  padding: 0;
+}
+.doc-body section {
+  scroll-margin-top: 76px;
+}
+.doc-body h2 {
+  margin: 2.6rem 0 0.7rem;
+  font-size: 1.4rem;
+}
+.doc-toc {
+  margin: 1.6rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.doc-toc ul {
+  margin-top: 0.4rem;
+}
+.doc-steps {
+  counter-reset: step;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.doc-steps li {
+  counter-increment: step;
+  position: relative;
+  min-height: 1.9rem;
+  margin-bottom: 0.8rem;
+  padding-left: 2.8rem;
+}
+.doc-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.7rem;
+  text-align: center;
+}
+.doc-pic {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.7rem 0 0.3rem;
+}
+.doc-pic img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* On a phone the picture takes the step number's column too. */
+@media (max-width: 600px) {
+  .doc-steps .doc-pic {
+    margin-left: -2.8rem;
+    max-width: calc(100% + 2.8rem);
+  }
+}
+.doc-table {
+  min-width: 0;
+  margin: 1rem 0;
+}
+.doc-table th[scope='row'] {
+  width: 36%;
+  font-weight: 600;
+}
+.doc-table td,
+.doc-table th {
+  vertical-align: top;
+  padding-left: 0.6rem;
+}
+.doc-body pre {
+  overflow-x: auto;
+}
+.doc-note {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.doc-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.doc-pager a {
+  text-decoration: none;
+  font-weight: 600;
+}
+.doc-pager a span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.doc-next {
+  text-align: right;
+}
+.doc-index {
+  padding-bottom: 4rem;
+}
+.doc-index section {
+  margin-top: 2.6rem;
+}
+.doc-index h2 {
+  margin-bottom: 0.2rem;
+}
+.doc-index section > p {
+  margin-top: 0;
+  color: var(--muted);
+}
+.doc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.9rem;
+}
+.doc-cards a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+}
+.doc-cards a:hover {
+  border-color: var(--accent);
+}
+.doc-cards strong {
+  display: block;
+}
+.doc-cards span {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+@media (max-width: 900px) {
+  .doc-layout {
+    display: block;
+    padding-top: 1.5rem;
+  }
+  .doc-side {
+    display: none;
+  }
+  .doc-all {
+    display: block;
+    margin-bottom: 1.4rem;
+  }
+  .doc-all > summary {
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+  }
+  .doc-all .doc-groups {
+    padding: 0 1rem 1rem;
+  }
+  .doc-all .doc-groups ul {
+    padding: 0;
+  }
+  .doc-all li {
+    margin-bottom: 0;
+  }
+}

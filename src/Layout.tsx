@@ -3,6 +3,7 @@ import { BASE, byId, href, type RouteId } from './routes';
 import { LINKS, VERSION } from './content';
 
 const NAV: [RouteId, string][] = [
+  ['docs', 'Docs'],
   ['vscode', 'VS Code users'],
   ['agents', 'AI agents'],
   ['vault', 'Vault'],
@@ -13,6 +14,7 @@ const NAV: [RouteId, string][] = [
 ];
 
 const SITEMAP: [RouteId, string][] = [
+  ['docs', 'Docs: step-by-step guides'],
   ['vscode', 'The VS Code experience in Rust'],
   ['agents', 'Claude Code and Codex built in'],
   ['customization', 'Agent customization: MCP, skills, subagents, hooks'],
@@ -31,7 +33,7 @@ const SITEMAP: [RouteId, string][] = [
 function Header({ current }: { current: RouteId }) {
   const links = NAV.map(([id, label]) => (
     <li key={id}>
-      <a href={href(id)} aria-current={id === current ? 'page' : undefined}>
+      <a href={href(id)} aria-current={id === current ? 'page' : id === 'docs' && current.startsWith('doc:') ? 'true' : undefined}>
         {label}
       </a>
     </li>
