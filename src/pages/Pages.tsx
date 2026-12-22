@@ -389,7 +389,7 @@ export function PerformancePage() {
       </Section>
       <Section title="Native and small" band>
         <p>
-          One program: no Node, no browser engine, no Electron. The Linux release binary is 39.3 MB without its optional
+          One program: no Node, no browser engine, no Electron. The Linux release binary is about 45 MB without its optional
           components.
         </p>
       </Section>
