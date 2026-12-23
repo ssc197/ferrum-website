@@ -947,9 +947,30 @@ const ALL: Doc[] = [
         steps: ['Open the Vault and click **New Vault Terminal**. You also find it under the arrow beside **+** in the terminal panel, and in the **Terminal** menu.', 'Check it first: `curl "$WEATHER_BASE_URL/v1/forecast?city=Paris"`. In PowerShell: `curl.exe "$env:WEATHER_BASE_URL/v1/forecast?city=Paris"`. You should see the answer of the service.', 'In the same terminal, start your app as usual, for example `npm run dev`.', 'Leave that terminal open. When you close it, the access ends. Next time, only this step is needed.']
       },
       {
-        h: 'Example: Node and Express',
+        h: 'Example: Node.js',
+        text: ['For example in `forecast.mjs`. Start it in the Vault terminal with `node forecast.mjs`.'],
+        code: 'const answer = await fetch(`${process.env.WEATHER_BASE_URL}/v1/forecast?city=Paris`, {\n  headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n});\nconsole.log(answer.status, await answer.json());'
+      },
+      {
+        h: 'Example: Express',
         code: 'app.get(\'/forecast\', async (req, res) => {\n  const answer = await fetch(`${process.env.WEATHER_BASE_URL}/v1/forecast?city=Paris`, {\n    headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n  });\n  res.status(answer.status).json(await answer.json());\n});',
         after: ['Your page then calls `/forecast` on your own server.']
+      },
+      {
+        h: 'Example: NestJS',
+        text: ['Put the call in a service, `forecast.service.ts`. Start the app in the Vault terminal with `npm run start:dev`.'],
+        code: 'import { HttpException, Injectable } from \'@nestjs/common\';\n\n@Injectable()\nexport class ForecastService {\n  async get(city: string) {\n    const url = `${process.env.WEATHER_BASE_URL}/v1/forecast?city=${encodeURIComponent(city)}`;\n    const answer = await fetch(url, {\n      headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n    });\n    if (!answer.ok) throw new HttpException(await answer.text(), answer.status);\n    return answer.json();\n  }\n}',
+        after: ['Then use it in a controller as usual: `return this.forecast.get(\'Paris\')`.']
+      },
+      {
+        h: 'Example: Python',
+        text: ['With the `requests` package. Start it in the Vault terminal with `python forecast.py`.'],
+        code: 'import os\nimport requests\n\nanswer = requests.get(\n    os.environ["WEATHER_BASE_URL"] + "/v1/forecast",\n    params={"city": "Paris"},\n    headers={"Authorization": "Bearer " + os.environ["WEATHER_API_KEY"]},\n    timeout=30,\n)\nprint(answer.status_code, answer.json())'
+      },
+      {
+        h: 'Example: Python with FastAPI',
+        text: ['In `main.py`. Start it in the Vault terminal with `uvicorn main:app --reload`. Flask and Django make the call the same way.'],
+        code: 'import os\nimport requests\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n@app.get("/forecast")\ndef forecast(city: str = "Paris"):\n    answer = requests.get(\n        os.environ["WEATHER_BASE_URL"] + "/v1/forecast",\n        params={"city": city},\n        headers={"Authorization": "Bearer " + os.environ["WEATHER_API_KEY"]},\n        timeout=30,\n    )\n    if not answer.ok:\n        raise HTTPException(answer.status_code, answer.text)\n    return answer.json()'
       },
       {
         h: 'Example: Next.js',
@@ -963,10 +984,6 @@ const ALL: Doc[] = [
         code: 'import { defineConfig } from \'vite\';\n\nexport default defineConfig({\n  // keep your plugins here\n  server: {\n    proxy: {\n      \'/api\': {\n        target: process.env.WEATHER_BASE_URL,\n        changeOrigin: true,\n        rewrite: path => path.replace(/^\\/api/, \'\'),\n        configure: proxy => {\n          // the browser\'s own headers must not go along\n          proxy.on(\'proxyReq\', req => {\n            for (const name of req.getHeaderNames()) {\n              if (/^(origin|referer|cookie|sec-fetch-)/.test(name)) req.removeHeader(name);\n            }\n          });\n        }\n      }\n    }\n  }\n});',
         after: ['In your page, call `fetch(\'/api/v1/forecast?city=Paris\')`.'],
         note: 'This is for development only. The proxy does not exist in the finished site, so your live site needs a server of its own for these calls.'
-      },
-      {
-        h: 'Example: Python',
-        code: 'import json, os, urllib.request\n\nurl = os.environ["WEATHER_BASE_URL"] + "/v1/forecast?city=Paris"\nwith urllib.request.urlopen(url) as answer:\n    print(json.load(answer))'
       },
       {
         h: 'When you put your app online',
