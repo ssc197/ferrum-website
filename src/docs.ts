@@ -16,6 +16,8 @@ export type DocSection = {
   pics?: DocPic[];
   after?: string[];
   note?: string;
+  next?: boolean; // only in the unreleased build (VITE_DOCS_NEXT=1)
+  was?: boolean; // only in the released build: a `next` section replaces it
 };
 
 export type Doc = {
@@ -501,6 +503,26 @@ const ALL: Doc[] = [
         ]
       },
       {
+        h: 'After you answer',
+        next: true,
+        text: ['The card closes and leaves one line, for example **You allowed it** or **You denied it**.']
+      },
+      {
+        h: 'The result card',
+        next: true,
+        pics: [
+          { file: 'chat-result-card', w: 409, h: 164, alt: 'A card in the chat saying one file changed and not tested, with Review, Keep and Undo buttons.' }
+        ],
+        text: ['When the agent is done and has changed files, one card shows which files and how much changed.'],
+        list: [
+          '**Review**: see the changes line by line.',
+          '**Keep**: you are happy with them.',
+          '**Undo**: take back everything this turn changed in your files. Save afterwards to put the files on disk back too.',
+          '**Not tested**: the agent ran no check after its change. Hold the mouse over it to read more.'
+        ],
+        note: 'Undo cannot take back commands the agent ran. The card lists them under **Undo will not undo**.'
+      },
+      {
         h: 'Check what changed',
         pics: [
           { file: 'review-changes', w: 442, h: 406, step: 3, alt: 'The Review tab listing one changed file, with the Keep button marked.' }
@@ -515,6 +537,11 @@ const ALL: Doc[] = [
         h: 'Undo a change',
         list: ['**Revert** beside a piece of text takes back only that piece.', '**Revert File** takes back one file.', '**Revert This Turn** takes back everything since your last message.'],
         note: 'Undo covers files in your folder. It cannot undo commands the agent ran, such as deleting a database or sending an email.'
+      },
+      {
+        h: 'See every step',
+        next: true,
+        text: ['**Activity**, under the chat, is closed until you click it. It lists each step, and separates what Ferrum saw from what the agent only reported.']
       },
       {
         h: 'Watch it work',
@@ -730,6 +757,22 @@ const ALL: Doc[] = [
         note: 'The answer from the service does go to the agent. Do not let it read data you would not want it to see.'
       },
       {
+        h: 'Who may use this key?',
+        next: true,
+        pics: [
+          { file: 'vault-who-may-use', w: 240, h: 285, alt: 'The card under a key asking who may use it in this folder, with switches for Agents, Vault terminals and Reads without asking.' }
+        ],
+        text: ['Click a key in the Vault. A card under it has three switches.'],
+        table: {
+          head: ['Switch', 'What it means'],
+          rows: [
+            ['Agents', 'AI chats in this folder may use the key.'],
+            ['Vault terminals', 'Programs you start in a Vault terminal may use it.'],
+            ['Reads without asking', 'Agents may read without a card. This counts in every folder. Changes still ask.']
+          ]
+        }
+      },
+      {
         h: 'Ask the agent to set up a key',
         steps: [
           'Write, for example: `Add a key for the staging API`.',
@@ -879,7 +922,10 @@ const ALL: Doc[] = [
       },
       {
         h: 'Use it each day',
-        steps: ['Press **Ctrl+Shift+P** and run **New Terminal with Vault**.', 'Start your app there as usual, for example `npm run dev`.', 'Leave that terminal open. When you close it, the access ends.']
+        pics: [
+          { file: 'vault-terminal-button', w: 244, h: 62, step: 1, alt: 'The New Vault Terminal button above the list of keys.' }
+        ],
+        steps: ['Open the Vault and click **New Vault Terminal**. You also find it under the arrow beside **+** in the terminal panel, and in the **Terminal** menu.', 'Start your app there as usual, for example `npm run dev`.', 'Leave that terminal open. When you close it, the access ends.']
       },
       {
         h: 'If it does not work',
@@ -1108,4 +1154,6 @@ const ALL: Doc[] = [
   }
 ];
 
-export const DOCS: Doc[] = ALL.filter(d => !d.next || import.meta.env.VITE_DOCS_NEXT === '1');
+const NEXT = import.meta.env.VITE_DOCS_NEXT === '1';
+
+export const DOCS: Doc[] = ALL.filter(d => !d.next || NEXT).map(d => ({ ...d, sections: d.sections.filter(x => (x.next ? NEXT : x.was ? !NEXT : true)) }));
