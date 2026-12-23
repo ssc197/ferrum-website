@@ -898,19 +898,34 @@ const ALL: Doc[] = [
     title: 'Use an API key in your dev server without a .env file | Ferrum docs',
     h1: 'Use a key in your own app, without a .env file',
     description: 'Start your dev server in a Vault terminal and it can read an API through Ferrum, while the real key stays in the Vault and out of your .env file.',
-    lead: 'Projects often keep keys in a file called .env, where any program can read them. With a Vault terminal your app sends its request to Ferrum, and Ferrum adds the key.',
+    lead: 'Your app calls an address that Ferrum gives it. Ferrum adds the key and passes the request on, so the key is never in your code or your .env file.',
     sections: [
+      {
+        h: 'How it works',
+        text: ['This guide uses a weather service as its example. The key is called `weather` in the Vault, and the app reads two settings:'],
+        list: ['`WEATHER_BASE_URL`: where to send requests. In a Vault terminal this is a local address of Ferrum.', '`WEATHER_API_KEY`: a fake key. It is only there for apps that refuse to start without one.'],
+        code: 'Your app  ->  Ferrum (adds the real key)  ->  weather service',
+        after: ['Your code uses those two names and never needs to know that Ferrum is there.']
+      },
       {
         h: 'Will it work for my app?',
         list: [
-          'Your app must read the service’s address from a setting (an environment variable). Many do.',
+          'Your app must read the service’s address from a setting (an environment variable). If it is written in the code, step 1 below shows the change.',
+          'The call must come from the server side of your app. A web page cannot call the address itself: see **Vite and React** below.',
           'It works for reading. Requests that change something are refused for now.',
           'It works in WSL, SSH and container folders too. If the connection drops, reconnect and open a new Vault terminal.'
         ],
         note: 'Vault terminals are not in Ferrum 0.1.3. They come with the next version.'
       },
       {
-        h: 'Set it up once',
+        h: '1. Read the address from a setting',
+        text: ['Find the place in your code that calls the service. If the address is written there, replace it with the setting:'],
+        code: '// before\nfetch(\'https://api.weather.example/v1/forecast?city=Paris\', {\n  headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n});\n\n// after\nfetch(`${process.env.WEATHER_BASE_URL}/v1/forecast?city=Paris`, {\n  headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n});',
+        after: ['The part after the setting is the path, added to the address you saved with the key. If you saved `https://api.weather.example/v1`, leave `/v1` out here.'],
+        note: 'Join the two with text, as above. `new URL(\'/v1/forecast\', base)` throws away part of the address, and you get a 404.'
+      },
+      {
+        h: '2. Tell Ferrum the names',
         pics: [
           { file: 'vault-menu-dev', w: 202, h: 234, step: 2, alt: 'The menu of a key, with Use in Dev Server marked.' },
           { file: 'vault-dev-name', w: 490, h: 81, step: 3, alt: 'The box asking for the name your program reads the address from, filled with WEATHER_BASE_URL.' }
@@ -918,29 +933,56 @@ const ALL: Doc[] = [
         steps: [
           'Add the key to the Vault. See [Add your first key](add-a-key).',
           'Click **...** beside the key and choose **Use in Dev Server...**.',
-          'Type the name your app uses for the address, for example `STRIPE_BASE_URL`.',
-          'If your app will not start without a key, also type that name, for example `STRIPE_API_KEY`. Ferrum fills in a fake value.',
+          'Type the name your app uses for the address, here `WEATHER_BASE_URL`.',
+          'Type the name it uses for the key, here `WEATHER_API_KEY`, or leave it empty. Ferrum puts a fake key in it.',
           'When Ferrum asks to let Vault terminals use the key, choose **Turn On**.',
-          'Delete both lines from your `.env` file.'
+          'Delete the real key from your `.env` file. Do this before you start the app: a real key sent by the app ends the access of that terminal.'
         ]
       },
       {
-        h: 'Use it each day',
+        h: '3. Start your dev server',
         pics: [
           { file: 'vault-terminal-button', w: 244, h: 62, step: 1, alt: 'The New Vault Terminal button above the list of keys.' }
         ],
-        steps: ['Open the Vault and click **New Vault Terminal**. You also find it under the arrow beside **+** in the terminal panel, and in the **Terminal** menu.', 'Start your app there as usual, for example `npm run dev`.', 'Leave that terminal open. When you close it, the access ends.']
+        steps: ['Open the Vault and click **New Vault Terminal**. You also find it under the arrow beside **+** in the terminal panel, and in the **Terminal** menu.', 'Check it first: `curl "$WEATHER_BASE_URL/v1/forecast?city=Paris"`. In PowerShell: `curl.exe "$env:WEATHER_BASE_URL/v1/forecast?city=Paris"`. You should see the answer of the service.', 'In the same terminal, start your app as usual, for example `npm run dev`.', 'Leave that terminal open. When you close it, the access ends. Next time, only this step is needed.']
+      },
+      {
+        h: 'Example: Node and Express',
+        code: 'app.get(\'/forecast\', async (req, res) => {\n  const answer = await fetch(`${process.env.WEATHER_BASE_URL}/v1/forecast?city=Paris`, {\n    headers: { Authorization: `Bearer ${process.env.WEATHER_API_KEY}` }\n  });\n  res.status(answer.status).json(await answer.json());\n});',
+        after: ['Your page then calls `/forecast` on your own server.']
+      },
+      {
+        h: 'Example: Next.js',
+        text: ['Put the call in a route, for example `app/api/forecast/route.js`. It runs on the server.'],
+        code: 'export async function GET() {\n  const answer = await fetch(`${process.env.WEATHER_BASE_URL}/v1/forecast?city=Paris`, { cache: \'no-store\' });\n  return Response.json(await answer.json(), { status: answer.status });\n}',
+        after: ['Your page calls `/api/forecast`. Do not start the name with `NEXT_PUBLIC_`: that would hand it to the browser.']
+      },
+      {
+        h: 'Example: Vite and React',
+        text: ['A React page runs in the browser, and Ferrum refuses requests from web pages. Let the Vite dev server make the call. In `vite.config.js`:'],
+        code: 'import { defineConfig } from \'vite\';\n\nexport default defineConfig({\n  // keep your plugins here\n  server: {\n    proxy: {\n      \'/api\': {\n        target: process.env.WEATHER_BASE_URL,\n        changeOrigin: true,\n        rewrite: path => path.replace(/^\\/api/, \'\'),\n        configure: proxy => {\n          // the browser\'s own headers must not go along\n          proxy.on(\'proxyReq\', req => {\n            for (const name of req.getHeaderNames()) {\n              if (/^(origin|referer|cookie|sec-fetch-)/.test(name)) req.removeHeader(name);\n            }\n          });\n        }\n      }\n    }\n  }\n});',
+        after: ['In your page, call `fetch(\'/api/v1/forecast?city=Paris\')`.'],
+        note: 'This is for development only. The proxy does not exist in the finished site, so your live site needs a server of its own for these calls.'
+      },
+      {
+        h: 'Example: Python',
+        code: 'import json, os, urllib.request\n\nurl = os.environ["WEATHER_BASE_URL"] + "/v1/forecast?city=Paris"\nwith urllib.request.urlopen(url) as answer:\n    print(json.load(answer))'
+      },
+      {
+        h: 'When you put your app online',
+        text: ['Ferrum is only for your own computer. On the real server, set `WEATHER_BASE_URL` to the real address and `WEATHER_API_KEY` to the real key, in the settings of your host. The code stays the same, so keep the `Authorization` line in it.']
       },
       {
         h: 'If it does not work',
         table: {
           head: ['You see', 'What to do'],
           rows: [
-            ['404', 'The key is not switched on for this folder, or its name is wrong.'],
-            ['403', 'Read the message. Usually the request would change something, or the key is set to ask first.'],
+            ['404', 'The key is not switched on for this folder, its name is wrong, or the path is not one of the service. Try the `curl` line from step 3.'],
+            ['403', 'Read the message. The call came from a web page, the request would change something, or the key is set to ask first.'],
             ['423', 'The Vault is locked. Unlock it and try again.'],
             ['“Vault (ended)” in the title', 'Your app sent the real key itself. Delete it from `.env` and open a new Vault terminal.'],
-            ['An empty setting', 'The terminal was open before the setup. Open a new Vault terminal.']
+            ['`undefined` in the address', 'The app runs in a normal terminal, or the terminal was open before step 2. Open a new Vault terminal.'],
+            ['The app still uses the old address', 'Most tools prefer the terminal’s address over the one in `.env`, but some are set up the other way. Delete the address from `.env` too.']
           ]
         },
         note: 'On Windows and macOS, other programs on your computer that learn the address can use it while the terminal is open. They still never get the key.'
