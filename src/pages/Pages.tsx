@@ -90,7 +90,7 @@ export function AgentsPage() {
             '**Routines**: prompts that run on a schedule.',
             '`@` files, dropped files, pasted images and the agent’s own `/` commands.',
             '**Inline chat** in the editor with **Ctrl+I**.',
-            '**Worktree disk space**: Source Control lists the repository’s git worktrees with their size on disk and whether each is safe to delete, and cleans them up. When the worktrees of Claude Code and Codex pass 15 GB (a setting), the status bar and one notification say so.'
+            '**Worktree disk space**: Source Control lists the repository’s git worktrees with their size on disk and whether each is safe to delete, and one button frees the space of the safe ones. When the worktrees of Claude Code and Codex pass 5 GB (a setting), the status bar and one notification say so.'
           ]}
         />
         <p>

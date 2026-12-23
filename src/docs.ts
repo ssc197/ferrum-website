@@ -363,11 +363,19 @@ const ALL: Doc[] = [
       },
       { h: 'Send and receive', text: ['Run **Push** to send your versions to a service such as GitHub, and **Pull** to get the versions of others.'] },
       {
-        h: 'Free disk space from old worktrees',
-        text: [
-          'AI agents often make extra copies of a project, called worktrees, and these can grow large. Source Control lists them with their size.',
-          '**Clean Up Safe Worktrees** removes only those whose work is already saved elsewhere. Ferrum shows what will go and asks first.'
-        ]
+        h: 'Free disk space from agent copies',
+        pics: [
+          { file: 'worktrees-warning', w: 401, h: 110, step: 1, alt: 'A warning that agent copies of this project use 6 GB, with a Free Up Space button.' },
+          { file: 'worktrees-free-up', w: 244, h: 318, step: 2, alt: 'The Worktrees list in Source Control with a Free up 4.2 GB button above it.' }
+        ],
+        text: ['AI agents often make extra copies of a project, called worktrees, and these can grow large. Ferrum tells you when the copies of one project use more than 5 GB.'],
+        steps: [
+          'Click **Free Up Space** in the warning. Without a warning, open the **...** menu of the chat and choose **Free Up Space from Agent Copies...**.',
+          'Source Control lists every copy with its size. Click the **Free up** button above the list. It is there only when something is safe to delete.',
+          'Read what will go, then click **Clean Up**.'
+        ],
+        after: ['To be warned earlier or later, search the settings for `git.agentWorktrees.sizeReminder` and type a number of gigabytes. 0 turns the warning off.'],
+        note: 'The button removes only copies whose work is already saved elsewhere. Copies marked **Has work** or **In use** stay.'
       }
     ]
   },
