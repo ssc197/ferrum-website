@@ -512,12 +512,10 @@ const ALL: Doc[] = [
       },
       {
         h: 'After you answer',
-        next: true,
         text: ['The card closes and leaves one line, for example **You allowed it** or **You denied it**.']
       },
       {
         h: 'The result card',
-        next: true,
         pics: [
           { file: 'chat-result-card', w: 409, h: 164, alt: 'A card in the chat saying one file changed and not tested, with Review, Keep and Undo buttons.' }
         ],
@@ -548,7 +546,6 @@ const ALL: Doc[] = [
       },
       {
         h: 'See every step',
-        next: true,
         text: ['**Activity**, under the chat, is closed until you click it. It lists each step, and separates what Ferrum saw from what the agent only reported.']
       },
       {
@@ -766,7 +763,6 @@ const ALL: Doc[] = [
       },
       {
         h: 'Who may use this key?',
-        next: true,
         pics: [
           { file: 'vault-who-may-use', w: 240, h: 285, alt: 'The card under a key asking who may use it in this folder, with switches for Agents, Vault terminals and Reads without asking.' }
         ],
@@ -897,7 +893,6 @@ const ALL: Doc[] = [
   },
   {
     slug: 'vault-terminal',
-    next: true,
     group: 'API keys',
     name: 'Use a key in your own app',
     title: 'Use an API key in your dev server without a .env file | Ferrum docs',
@@ -910,8 +905,9 @@ const ALL: Doc[] = [
         list: [
           'Your app must read the service’s address from a setting (an environment variable). Many do.',
           'It works for reading. Requests that change something are refused for now.',
-          'Your folder must be on this computer. WSL and other remote folders do not work yet.'
-        ]
+          'It works in WSL, SSH and container folders too. If the connection drops, reconnect and open a new Vault terminal.'
+        ],
+        note: 'Vault terminals are not in Ferrum 0.1.3. They come with the next version.'
       },
       {
         h: 'Set it up once',
