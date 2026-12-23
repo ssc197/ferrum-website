@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { LINKS, VERSION } from './content';
+import { LINKS, MACOS_VERSION, VERSION } from './content';
 
 // Direct links to the files of the release: clicking one starts the download (the files stay on GitHub's
 // release hosting; the version comes from content.ts, so the links follow each release).
-const base = `${LINKS.releases}/download/v${VERSION}/`;
+const base = (version: string): string => `${LINKS.releases}/download/v${version}/`;
 
 export type Os = 'windows' | 'macos' | 'linux';
 
@@ -15,8 +15,8 @@ export const FILES: Record<Os, { label: string; main: { name: string; kind: stri
   },
   macos: {
     label: 'macOS',
-    main: { name: `ferrum-${VERSION}-macos-arm64.dmg`, kind: '.dmg, Apple silicon' },
-    other: [{ name: `ferrum-${VERSION}-macos-arm64.zip`, kind: '.zip' }]
+    main: { name: `ferrum-${MACOS_VERSION}-macos-arm64.dmg`, kind: '.dmg, Apple silicon' },
+    other: [{ name: `ferrum-${MACOS_VERSION}-macos-arm64.zip`, kind: '.zip' }]
   },
   linux: {
     label: 'Linux',
@@ -25,7 +25,7 @@ export const FILES: Record<Os, { label: string; main: { name: string; kind: stri
   }
 };
 
-export const fileUrl = (name: string): string => base + name;
+export const fileUrl = (name: string): string => base(name.includes('-macos-') ? MACOS_VERSION : VERSION) + name;
 
 function detect(): Os | null {
   if (typeof navigator === 'undefined') return null;

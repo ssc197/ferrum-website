@@ -914,8 +914,7 @@ const ALL: Doc[] = [
           'The call must come from the server side of your app. A web page cannot call the address itself: see **Vite and React** below.',
           'It works for reading. Requests that change something are refused for now.',
           'It works in WSL, SSH and container folders too. If the connection drops, reconnect and open a new Vault terminal.'
-        ],
-        note: 'Vault terminals are not in Ferrum 0.1.3. They come with the next version.'
+        ]
       },
       {
         h: '1. Read the address from a setting',

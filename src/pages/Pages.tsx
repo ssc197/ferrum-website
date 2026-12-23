@@ -2,7 +2,7 @@ import { DownloadButtons, fileUrl } from '../Download';
 import { PageHead } from '../Layout';
 import { rich } from '../rich';
 import { href } from '../routes';
-import { CHANGELOG, FAQ, FEATURES, LINKS, NOT_YET, VERSION, VSCODE } from '../content';
+import { CHANGELOG, FAQ, FEATURES, LINKS, MACOS_VERSION, NOT_YET, VERSION, VSCODE } from '../content';
 import { CompareBars, List, MemoryTable, ReadMore, Section, Shot, StartupStats } from './shared';
 
 const group = (id: string) => FEATURES.find(g => g.id === id)!.items;
@@ -565,12 +565,17 @@ export function DownloadPage() {
             <h2>macOS (Apple silicon)</h2>
             <ul>
               <li>
-                <a href={fileUrl(`ferrum-${v}-macos-arm64.dmg`)} download><code>ferrum-{v}-macos-arm64.dmg</code></a>: open it and drag Ferrum to Applications.
+                <a href={fileUrl(`ferrum-${MACOS_VERSION}-macos-arm64.dmg`)} download><code>ferrum-{MACOS_VERSION}-macos-arm64.dmg</code></a>: open it and drag Ferrum to Applications.
               </li>
               <li>
-                <a href={fileUrl(`ferrum-${v}-macos-arm64.zip`)} download><code>ferrum-{v}-macos-arm64.zip</code></a>: the same app, zipped.
+                <a href={fileUrl(`ferrum-${MACOS_VERSION}-macos-arm64.zip`)} download><code>ferrum-{MACOS_VERSION}-macos-arm64.zip</code></a>: the same app, zipped.
               </li>
             </ul>
+            {MACOS_VERSION === v ? null : (
+              <p className="os-note">
+                The macOS package of {v} follows. Until then this is version {MACOS_VERSION}.
+              </p>
+            )}
             <p className="os-note">
               The app is not notarized: on the first start, right-click the app and choose <strong>Open</strong>.
             </p>

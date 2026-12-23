@@ -16,7 +16,9 @@ export const LINKS = {
   contributing: 'https://github.com/ssc197/ferrum/blob/main/CONTRIBUTING.md'
 };
 
-export const VERSION = '0.1.3';
+export const VERSION = '0.1.4';
+/** The newest version with a macOS package. It can be behind VERSION: set it once the .dmg and .zip are in the release. */
+export const MACOS_VERSION: string = VERSION;
 
 export type Tile = { title: string; body: string };
 
@@ -312,6 +314,24 @@ export const FEATURES: FeatureGroup[] = [
 export type Release = { version: string; date: string; url: string; items: string[]; note?: string };
 
 export const CHANGELOG: Release[] = [
+  {
+    version: '0.1.4',
+    date: '2026-12-23',
+    url: 'https://github.com/ssc197/ferrum/releases/tag/v0.1.4',
+    items: [
+      '**Vault terminals: your own programs can read through a key.** Run **New Terminal with Vault** and start your dev server in it. Your app sends its requests to a local address, and Ferrum adds the key, so neither the program nor its `.env` file holds it. Each key is off until you allow it for the folder, and **Use in Dev Server...** names the variables your app reads. It works in WSL, SSH and container windows too, where the key never goes to the host. Reads only for now: GET and HEAD. Every program you start in that terminal can use the keys you allow there, an agent included. On Windows and macOS, another program of yours that learns the address can use it too. The guide has examples for Node.js, Express, NestJS, Python and FastAPI.',
+      '**Vault: one card for who may use a key.** Select a key and the card asks "Who may use this key in this folder?", with switches for agents, Vault terminals and reads without asking.',
+      '**Vault: a key that moves is switched off.** When a key’s address changes, also by deleting its environment and saving it again, the agents’ switch and the Vault terminals’ switch go off for it.',
+      '**A calmer agent chat.** An answered permission request is one line. A turn that changed files ends in one card with the files, the line counts and **Review**, **Keep** and **Undo**. A turn that ran no check says "Not tested". Activity is closed until you open it.',
+      '**Plainer wording** in the Vault, the permission cards, Review and Restricted Mode. Review opens with one summary line, and the checks are behind **Details**.',
+      '**Freeing the space of agents’ worktrees is easier to find.** Source Control shows a "Free up ..." button with the size, the chat’s "···" menu opens the list, and the reminder comes at 5 GB instead of 15. Only worktrees that are safe to delete are offered, after a confirmation.',
+      '**Larger side bar icons**, drawn for their new size. The Vault’s padlock and the extension blocks are easier to recognise.',
+      '**The model menu says which version runs.** Its last row shows the version of Claude Code or Codex and the system it runs on, and **Update** runs the agent’s own update in a terminal. The menu lists the models that version knows, so an old version is why a new model is missing.',
+      '**Slightly less memory** with a large unchanged file open.',
+      '**Windows fixes.** Closing the watch of a deleted folder no longer hangs, and a save under another name of the same file is recognised.',
+      '**An agent you just installed:** when Ferrum still does not find it, it now says to close every Ferrum window and start again, which is what helps.'
+    ]
+  },
   {
     version: '0.1.3',
     date: '2026-12-18',

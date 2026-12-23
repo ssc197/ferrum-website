@@ -150,7 +150,7 @@ export const ROUTES: Route[] = [
     path: 'download/',
     title: 'Download the Ferrum editor for Windows, macOS and Linux',
     description:
-      'Download Ferrum 0.1.3: MSI or zip for Windows, DMG or zip for macOS on Apple silicon, .deb or tar.gz for Linux. Checksums and first-start notes.',
+      'Download Ferrum 0.1.4: MSI or zip for Windows, DMG or zip for macOS on Apple silicon, .deb or tar.gz for Linux. Checksums and first-start notes.',
     crumb: 'Download',
     related: ['changelog', 'faq', 'performance']
   },
